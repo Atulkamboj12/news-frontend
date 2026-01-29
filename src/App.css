@@ -1,38 +1,196 @@
-.App {
-  text-align: center;
+/* Reset default browser styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Page background */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* App container */
+.app-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+/* Navbar */
+.navbar {
+  background-color: #1e88e5;
   color: white;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  border-radius: 6px;
 }
 
-.App-link {
-  color: #61dafb;
+/* News card */
+.news-card {
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  gap: 15px;
+  cursor: pointer;
+  transition: transform 0.2s;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.news-card:hover {
+  transform: scale(1.02);
+}
+
+/* News image */
+.news-card img {
+  width: 180px;
+  height: 120px;
+  object-fit: cover;
+}
+
+/* News text */
+.news-content {
+  padding: 10px;
+}
+
+.news-content h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.news-content p {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Search bar */
+.nav-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.nav-controls input {
+  padding: 6px;
+  border-radius: 4px;
+  border: none;
+}
+
+.nav-controls button {
+  padding: 6px 12px;
+  border: none;
+  background: #0d47a1;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Category buttons */
+.categories {
+  margin-top: 10px;
+}
+
+.categories button {
+  margin-right: 8px;
+  padding: 6px 10px;
+  border: none;
+  background: white;
+  color: #1e88e5;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  gap: 10px;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  border: none;
+  background: #1e88e5;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+
+.journal-image img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+
+/* ===== Responsive Breakpoints ===== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .journal-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
-  to {
-    transform: rotate(360deg);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .journal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .journal-image img {
+    height: 180px;
+  }
+
+  .journal-title {
+    font-size: 16px;
+  }
+
+  .journal-desc {
+    font-size: 13px;
+  }
+}
+
+/* Responsive Navbar */
+@media (max-width: 640px) {
+  .navbar {
+    text-align: center;
+  }
+
+  .nav-controls {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pagination {
+    flex-direction: column;
+    gap: 8px;
   }
 }
